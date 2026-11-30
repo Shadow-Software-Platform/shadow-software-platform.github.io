@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shadow Software Platform — Event-Sourced Developer Infrastructure &amp; Number One (n1)</title>
+  <meta name="description" content="Official portal for Shadow Software Platform (github.com/Shadow-Software-Platform): Number One (n1) event-sourced AI agent System of Record and Number One Bridge real-time SSE control plane.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://shadow-software-platform.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Shadow Software Platform">
+  <meta property="og:title" content="Shadow Software Platform — Event-Sourced Developer Infrastructure">
+  <meta property="og:description" content="Open-source event-sourced Systems of Record (Number One / n1) and real-time multi-tenant SSE control planes (Number One Bridge).">
+  <meta property="og:url" content="https://shadow-software-platform.github.io/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Shadow Software Platform">
+  <meta name="twitter:description" content="Event-sourced AI agent Systems of Record (Number One / n1) and multi-tenant SSE control planes.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://shadow-software-platform.github.io/#organization",
+        "name": "Shadow Software Platform",
+        "alternateName": "Shadow-Software-Platform",
+        "url": "https://shadow-software-platform.github.io/",
+        "description": "Event-sourced developer infrastructure, harness-agnostic AI agent Systems of Record (Number One / n1), and real-time multi-tenant SSE control planes.",
+        "sameAs": [
+          "https://github.com/Shadow-Software-Platform",
+          "https://www.npmjs.com/package/@shadow-software-platform/numberone"
+        ]
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Number One (n1)",
+        "codeRepository": "https://github.com/Shadow-Software-Platform/numberone",
+        "url": "https://shadow-software-platform.github.io/numberone/",
+        "programmingLanguage": "TypeScript",
+        "license": "https://www.gnu.org/licenses/agpl-3.0.en.html",
+        "author": { "@id": "https://shadow-software-platform.github.io/#organization" },
+        "description": "Harness-agnostic, event-sourced authoritative workspace curator and System of Record (SoR) with BMAD Party Mode Bridge Crew and Living Whitepaper sync."
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Number One Bridge (n1-bridge)",
+        "codeRepository": "https://github.com/Shadow-Software-Platform/numberone-bridge",
+        "url": "https://github.com/Shadow-Software-Platform/numberone-bridge",
+        "programmingLanguage": "TypeScript",
+        "license": "https://www.gnu.org/licenses/agpl-3.0.en.html",
+        "author": { "@id": "https://shadow-software-platform.github.io/#organization" },
+        "description": "Event-sourced, non-blocking aggregation bridge and real-time SSE control plane for Number One (n1) streams with hierarchical RBAC."
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg-canvas: hsl(216, 20%, 8%);
+      --bg-surface: hsl(216, 18%, 11%);
+      --bg-elevated: hsl(216, 16%, 15%);
+      --bg-code: hsl(218, 24%, 6%);
+      --border-subtle: hsla(214, 18%, 82%, 0.14);
+      --border-strong: hsla(214, 18%, 82%, 0.28);
+      --text-primary: hsl(40, 22%, 95%);
+      --text-secondary: hsl(215, 14%, 78%);
+      --text-muted: hsl(215, 12%, 64%);
+      --accent-amber: hsl(35, 90%, 60%);
+      --accent-emerald: hsl(160, 68%, 50%);
+      --accent-sky: hsl(198, 78%, 62%);
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      padding: 0.75rem 1rem;
+      background: var(--accent-amber);
+      color: #111;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; z-index: 100; border-radius: 6px; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; }
+    header {
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1.25rem 0;
+      background: var(--bg-surface);
+    }
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.01em;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible {
+      color: var(--accent-sky);
+      text-decoration: underline;
+      outline-offset: 4px;
+    }
+    .hero { padding: 4.5rem 0 3rem; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-amber);
+      margin: 0 0 0.75rem;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      line-height: 1.15;
+      margin: 0 0 1.1rem;
+      max-width: 22ch;
+    }
+    .lead {
+      font-size: 1.12rem;
+      color: var(--text-secondary);
+      max-width: 64ch;
+      margin: 0 0 2rem;
+    }
+    .cta-row { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 0.72rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--accent-sky);
+      color: hsl(216, 28%, 8%);
+      border-color: var(--accent-sky);
+    }
+    .btn-primary:hover, .btn-primary:focus-visible { background: hsl(198, 86%, 70%); }
+    .btn-secondary { background: var(--bg-elevated); color: var(--text-primary); }
+    .btn-secondary:hover, .btn-secondary:focus-visible { border-color: var(--accent-sky); }
+    section { padding: 2.25rem 0; }
+    h2 {
+      font-size: 1.45rem;
+      margin: 0 0 1.25rem;
+      letter-spacing: -0.01em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .card h3 { margin: 0; font-size: 1.2rem; }
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: hsla(160, 68%, 50%, 0.14);
+      color: var(--accent-emerald);
+      border: 1px solid hsla(160, 68%, 50%, 0.35);
+    }
+    .card p { margin: 0; color: var(--text-secondary); font-size: 0.96rem; }
+    .card-links {
+      margin-top: auto;
+      padding-top: 0.5rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+    .card-links a { color: var(--accent-sky); text-decoration: none; font-weight: 600; }
+    .card-links a:hover, .card-links a:focus-visible { text-decoration: underline; }
+    pre {
+      background: var(--bg-code);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.25rem;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      margin: 0;
+    }
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 3rem;
+      padding: 2rem 0 3rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    footer a { color: var(--text-secondary); text-decoration: none; }
+    footer a:hover, footer a:focus-visible { color: var(--accent-sky); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container nav-bar">
+      <a class="brand" href="https://shadow-software-platform.github.io/">Shadow Software Platform</a>
+      <nav aria-label="Primary">
+        <div class="nav-links">
+          <a href="https://github.com/Shadow-Software-Platform">GitHub Organization</a>
+          <a href="https://shadow-software-platform.github.io/numberone/">Number One Docs</a>
+          <a href="https://github.com/Shadow-Software-Platform/numberone-bridge">Number One Bridge</a>
+          <a href="https://www.npmjs.com/package/@shadow-software-platform/numberone">npm</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">github.com/Shadow-Software-Platform</p>
+      <h1 id="hero-title">Event-Sourced Developer Infrastructure</h1>
+      <p class="lead">
+        Shadow Software Platform builds open-source, harness-agnostic AI agent Systems of Record,
+        cryptographically hash-chained project journals, and real-time multi-tenant SSE control planes.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/Shadow-Software-Platform">Explore on GitHub</a>
+        <a class="btn btn-secondary" href="https://shadow-software-platform.github.io/numberone/">Read Number One Documentation</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Open-Source Repositories</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="card-header">
+            <h3>Number One (<code>n1</code>)</h3>
+            <span class="badge">AGPL-3.0</span>
+          </div>
+          <p>
+            Harness-agnostic, event-sourced authoritative workspace curator &amp; System of Record (SoR)
+            with BMAD Party Mode Bridge Crew, Living Whitepaper sync, and MCP tool integration.
+          </p>
+          <div class="card-links">
+            <a href="https://github.com/Shadow-Software-Platform/numberone">GitHub Repo</a>
+            <a href="https://shadow-software-platform.github.io/numberone/">Documentation</a>
+            <a href="https://www.npmjs.com/package/@shadow-software-platform/numberone">npm Package</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3>Number One Bridge (<code>n1-bridge</code>)</h3>
+            <span class="badge">AGPL-3.0</span>
+          </div>
+          <p>
+            Event-sourced, non-blocking aggregation bridge, real-time SSE control plane, and
+            <code>bridge-main-viewer</code> for Number One streams — grouped by Tenant, Group, and Owner with hierarchical RBAC.
+          </p>
+          <div class="card-links">
+            <a href="https://github.com/Shadow-Software-Platform/numberone-bridge">GitHub Repo</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="quickstart-heading">
+      <h2 id="quickstart-heading">Quick Start</h2>
+      <pre><code>npm install -g @shadow-software-platform/numberone
+n1 --help</code></pre>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>Shadow Software Platform — <a href="https://github.com/Shadow-Software-Platform">github.com/Shadow-Software-Platform</a></span>
+      <span>
+        <a href="https://shadow-software-platform.github.io/sitemap.xml">Sitemap</a> ·
+        <a href="https://github.com/onimurasame">Maintainer (@onimurasame)</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>
